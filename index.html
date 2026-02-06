@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Flower Day Alisha</title>
+
+<style>
+body{
+  margin:0;
+  padding:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(180deg, #f3e8ff, #e1ccff);
+  overflow:hidden;
+  font-family: Arial, sans-serif;
+}
+
+/* HEART ANIMATION */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  color: rgba(255, 105, 180, 0.6);
+  font-size:20px;
+  animation: rise linear infinite;
+}
+
+@keyframes rise{
+  from{
+    transform: translateY(0);
+    opacity:1;
+  }
+  to{
+    transform: translateY(-110vh);
+    opacity:0;
+  }
+}
+
+#container{
+  text-align:center;
+  z-index:5;
+}
+
+#gif{
+  width:230px;
+  cursor:pointer;
+}
+
+#text{
+  margin-top:15px;
+  font-size:20px;
+  color:#6a0572;
+  font-weight:bold;
+}
+
+#final{
+  display:none;
+  font-size:42px;
+  color:#d81b60;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div id="container">
+  <img id="gif" src="gif1.gif">
+  <div id="text">Don’t touch me 😠</div>
+
+  <div id="final">
+    I LOVE YOU ALISHA 💜<br>
+    HAPPY FLOWER DAY 🌸
+  </div>
+</div>
+
+<script>
+/* GIF + TEXT LOGIC */
+let gifs = ["gif1.gif","gif2.gif","gif3.gif","gif4.gif"];
+let texts = [
+  "Don’t touch me 😠",
+  "Hey! Stop it 😤",
+  "I said DON’T TOUCH 😡",
+  "Okay… I love you ❤️"
+];
+
+let i = 0;
+const gif = document.getElementById("gif");
+const text = document.getElementById("text");
+const finalMsg = document.getElementById("final");
+
+gif.onclick = () => {
+  i++;
+  if(i < gifs.length){
+    gif.style.display="none";
+    setTimeout(()=>{
+      gif.src = gifs[i];
+      text.innerText = texts[i];
+      gif.style.display="block";
+    },300);
+  }else{
+    gif.style.display="none";
+    text.style.display="none";
+    finalMsg.style.display="block";
+  }
+};
+
+/* HEART GENERATOR */
+setInterval(()=>{
+  let h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "💜";
+  h.style.left = Math.random()*100 + "vw";
+  h.style.fontSize = (15 + Math.random()*20) + "px";
+  h.style.animationDuration = (4 + Math.random()*3) + "s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+},300);
+</script>
+
+</body>
+</html>
